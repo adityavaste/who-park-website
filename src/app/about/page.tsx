@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShieldCheck, Sparkles, Compass, HeartHandshake, ArrowRight, PhoneOff } from 'lucide-react';
 import { siteConfig } from '@/lib/config';
 
@@ -57,10 +58,12 @@ export default function AboutPage() {
           </p>
 
           <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-64 sm:h-80 bg-[#111111]">
-            <img
+            <Image
               src="/images/smart-parking-courtyard.jpg"
               alt="Modern residential parking courtyard"
-              className="w-full h-full object-cover"
+              fill
+              sizes="(max-width: 1024px) 100vw, 960px"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 text-white">
@@ -91,11 +94,13 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#111111]">
-              <img
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#111111]">
+              <Image
                 src="/images/driver-phone-alert.jpg"
                 alt="Driver receiving instant alert on phone"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 400px"
+                className="object-cover"
               />
             </div>
           </div>

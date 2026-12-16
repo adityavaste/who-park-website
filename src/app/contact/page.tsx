@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   Mail,
@@ -15,10 +15,7 @@ import { siteConfig } from '@/lib/config';
 
 const COD_SUBJECT = 'Order Windshield QR Sticker (COD)';
 
-function ContactFormContent() {
-  const searchParams = useSearchParams();
-  const initialSubject = searchParams.get('subject') || 'General Enquiry';
-
+function ContactFormFields({ initialSubject }: { initialSubject: string }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -33,18 +30,6 @@ function ContactFormContent() {
     type: 'success' | 'error';
     text: string;
   } | null>(null);
-
-  useEffect(() => {
-    const paramSubject = searchParams.get('subject');
-    if (paramSubject) {
-      setSubject(paramSubject);
-      if (paramSubject === COD_SUBJECT && !message) {
-        setMessage(
-          'Hi Who Park team, I would like to order a windshield QR sticker with Cash on Delivery (COD).\n\nVehicle Number:\nDelivery Address & Pincode:'
-        );
-      }
-    }
-  }, [searchParams]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -82,10 +67,10 @@ function ContactFormContent() {
       setEmail('');
       setPhone('');
       setMessage('');
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatusMessage({
         type: 'error',
-        text: err?.message || 'Something went wrong. Please try again.',
+        text: err instanceof Error ? err.message : 'Something went wrong. Please try again.',
       });
     } finally {
       setSubmitting(false);
@@ -276,6 +261,12 @@ function ContactFormContent() {
       </div>
     </div>
   );
+}
+
+function ContactFormContent() {
+  const searchParams = useSearchParams();
+  const initialSubject = searchParams.get('subject') || 'General Enquiry';
+  return <ContactFormFields key={initialSubject} initialSubject={initialSubject} />;
 }
 
 export default function ContactPage() {
