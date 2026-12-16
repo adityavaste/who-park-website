@@ -23,10 +23,6 @@ import { siteConfig } from '@/lib/config';
 export default function HomePage() {
   const [tagCode, setTagCode] = useState('');
 
-  const youtubeId =
-    siteConfig.media?.youtubeDemoId ||
-    process.env.NEXT_PUBLIC_YOUTUBE_DEMO_ID ||
-    'ou0phHbzz-0';
   const activeTagsStat =
     siteConfig.highlights?.activeTags ||
     process.env.NEXT_PUBLIC_ACTIVE_TAGS_LABEL ||
@@ -239,12 +235,16 @@ export default function HomePage() {
           </div>
 
           <div className="relative aspect-video w-full sm:rounded-2xl overflow-hidden bg-[#111111]">
-            <iframe
-              className="w-full h-full"
-              src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&rel=0&playsinline=1&modestbranding=1`}
-              title="How Who Park Works"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+            <video
+              className="w-full h-full object-cover"
+              src="/videos/how-it-works.mp4"
+              poster="/images/scan-windshield.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
             />
           </div>
         </section>
