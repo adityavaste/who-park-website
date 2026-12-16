@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   QrCode,
   ArrowRight,
@@ -48,11 +49,12 @@ export default function HomePage() {
     const clean = tagCode.trim();
     if (!clean) return;
 
-    const slug = clean.includes('/v/')
-      ? clean.split('/v/')[1].split('/')[0]
-      : clean;
+    const extracted = clean.includes('/v/') ? clean.split('/v/')[1] : clean;
+    const slug = extracted.split(/[/?#]/)[0]?.trim();
+    if (!slug) return;
 
-    window.location.href = `${siteConfig.appUrl}/v/${slug}`;
+    const targetUrl = new URL(`/v/${encodeURIComponent(slug)}`, siteConfig.appUrl);
+    window.location.assign(targetUrl.href);
   }
 
   function handleShareWhatsApp() {
@@ -189,10 +191,12 @@ export default function HomePage() {
             {/* Right: Clear Visual Picture Card */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden bg-[#111111] aspect-[4/3] shadow-md">
-                <img
+                <Image
                   src="/images/scan-windshield.jpg"
                   alt="Scanning QR sticker on car windshield"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 flex items-center gap-3">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   UserCheck,
   ShieldCheck,
@@ -101,10 +102,12 @@ export default function HowItWorksPage() {
           {/* Two Visual Photo Cards */}
           <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
             <div className="relative rounded-2xl overflow-hidden h-52 bg-[#111111]">
-              <img
+              <Image
                 src="/images/qr-decal-macro.jpg"
                 alt="Who Park Windshield QR Sticker"
-                className="w-full h-full object-cover opacity-80"
+                fill
+                sizes="(max-width: 640px) 100vw, 480px"
+                className="object-cover opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -114,10 +117,12 @@ export default function HowItWorksPage() {
             </div>
 
             <div className="relative rounded-2xl overflow-hidden h-52 bg-[#111111]">
-              <img
+              <Image
                 src="/images/scan-windshield.jpg"
                 alt="Scanning Who Park QR code with smartphone"
-                className="w-full h-full object-cover opacity-80"
+                fill
+                sizes="(max-width: 640px) 100vw, 480px"
+                className="object-cover opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">

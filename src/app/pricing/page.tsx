@@ -5,19 +5,18 @@ import { Check, Plus, ArrowRight } from 'lucide-react';
 import { pricingPlans, siteConfig } from '@/lib/config';
 
 const comparisonRows = [
-  { feature: 'Google Account Sign-In', free: 'Included', premium: 'Included', business: 'Included' },
-  { feature: 'Digital Vehicle QR Code', free: 'Included', premium: 'Included', business: 'Included' },
-  { feature: 'Printable Windshield Sticker Card', free: 'Included', premium: 'Included', business: 'Included' },
-  { feature: 'Instant Alerts & 1-Tap Quick Replies', free: 'Included', premium: 'Included', business: 'Included' },
-  { feature: 'Multiple Vehicles Under One Login', free: 'Basic', premium: 'Included', business: 'Included' },
-  { feature: 'Custom Sticker Designs', free: '—', premium: 'Coming Soon', business: 'Coming Soon' },
-  { feature: 'Apartment / Fleet Management', free: '—', premium: '—', business: 'Coming Soon' },
+  { feature: 'Google Account Sign-In', solo: 'Included', trio: 'Included', business: 'Included' },
+  { feature: 'Vehicles Covered', solo: '1 Vehicle', trio: 'Up to 3', business: 'Up to 10' },
+  { feature: 'Printable Windshield QR Card', solo: 'Included', trio: 'Included', business: 'Included' },
+  { feature: 'Weatherproof Physical Stickers', solo: '1 Free (₹249)', trio: '3 Free', business: 'Bulk Order' },
+  { feature: 'Anonymous Alerts & WebRTC Calls', solo: 'Unlimited', trio: 'Unlimited', business: 'Unlimited' },
+  { feature: 'Validity Period', solo: '1 Year', trio: '1 Year', business: '1 Year' },
 ];
 
 const pricingFaqs = [
   {
-    q: 'Is the digital QR sticker really free?',
-    a: 'Yes. Creating your account, registering your vehicle, downloading your printable QR sticker, and receiving alerts are completely free.',
+    q: 'Can I start using Who Park immediately after subscribing?',
+    a: 'Yes. Your account and printable windshield QR sticker activate instantly after checkout, even while physical decals are being shipped.',
   },
   {
     q: 'How do I order a physical sticker with Cash on Delivery (COD)?',
@@ -44,13 +43,13 @@ export default function PricingPage() {
             Choose the Right Plan
           </h1>
           <p className="text-sm sm:text-base text-neutral-600">
-            Start free today. Paid upgrades for multi-car families and societies are clearly
-            marked below.
+            Simple annual plans for solo drivers, multi-car families, and business fleets — with
+            zero hidden renewals.
           </p>
         </section>
 
         {/* Plan Cards */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {pricingPlans.map((plan) => (
             <div
               key={plan.id}
@@ -132,17 +131,17 @@ export default function PricingPage() {
             <thead>
               <tr className="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-500">
                 <th className="py-4 px-6 font-bold">Feature</th>
-                <th className="py-4 px-6 font-bold text-[#111111]">Free</th>
-                <th className="py-4 px-6 font-bold text-[#111111] bg-[#FFD600]/20">Premium</th>
-                <th className="py-4 px-6 font-bold text-[#111111]">Family / Business</th>
+                <th className="py-4 px-6 font-bold text-[#111111]">Solo (₹249)</th>
+                <th className="py-4 px-6 font-bold text-[#111111] bg-[#FFD600]/20">Trio (₹399)</th>
+                <th className="py-4 px-6 font-bold text-[#111111]">Business (₹999)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100 text-xs sm:text-sm">
               {comparisonRows.map((row) => (
                 <tr key={row.feature}>
                   <td className="py-3.5 px-6 font-semibold">{row.feature}</td>
-                  <td className="py-3.5 px-6 text-neutral-600">{row.free}</td>
-                  <td className="py-3.5 px-6 font-semibold bg-[#FFD600]/10">{row.premium}</td>
+                  <td className="py-3.5 px-6 text-neutral-600">{row.solo}</td>
+                  <td className="py-3.5 px-6 font-semibold bg-[#FFD600]/10">{row.trio}</td>
                   <td className="py-3.5 px-6 text-neutral-600">{row.business}</td>
                 </tr>
               ))}

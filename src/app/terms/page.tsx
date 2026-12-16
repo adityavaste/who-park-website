@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
@@ -21,8 +22,9 @@ export default function TermsPage() {
           </div>
 
           <p>
-            By accessing or using Who Park, you agree to use the platform responsibly and solely
-            for legitimate vehicle and parking communication.
+            By accessing or using Who Park ({siteConfig.siteUrl} and {siteConfig.appUrl}), you agree
+            to use the platform responsibly and solely for legitimate vehicle and parking
+            communication.
           </p>
 
           <div className="space-y-1.5">
@@ -41,10 +43,35 @@ export default function TermsPage() {
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-lg font-bold text-[#111111]">3. Service Scope</h2>
+            <h2 className="text-lg font-bold text-[#111111]">3. Plans, Stickers &amp; Delivery</h2>
+            <p>
+              Digital QR passes activate immediately upon subscription. Physical windshield stickers
+              ordered with annual plans or Cash on Delivery (COD) are shipped across supported Indian
+              pincodes; full refund and shipping policies are available on{' '}
+              <a
+                href={`${siteConfig.appUrl}/refund-policy`}
+                className="underline text-[#111111] font-medium"
+              >
+                {siteConfig.appUrl}/refund-policy
+              </a>{' '}
+              and{' '}
+              <a
+                href={`${siteConfig.appUrl}/shipping-policy`}
+                className="underline text-[#111111] font-medium"
+              >
+                {siteConfig.appUrl}/shipping-policy
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h2 className="text-lg font-bold text-[#111111]">4. Service Scope &amp; Contact</h2>
             <p>
               Who Park facilitates communication between passersby and registered vehicle owners on
-              a best-effort basis and does not replace official emergency services.
+              a best-effort basis and does not replace official emergency services. For support or
+              legal queries, email{' '}
+              <strong className="text-[#111111]">{siteConfig.contact.email}</strong>.
             </p>
           </div>
         </div>
