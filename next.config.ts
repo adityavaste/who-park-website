@@ -40,6 +40,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/v/:slug*",
+        destination: "https://app.whopark.in/v/:slug*",
+        permanent: false,
+      },
+      {
+        source: "/claim/:slug*",
+        destination: "https://app.whopark.in/claim/:slug*",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
