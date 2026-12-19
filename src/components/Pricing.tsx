@@ -14,7 +14,7 @@ export default function Pricing() {
             Choose the Right Plan for Your Parking Needs.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#333333]">
-            Start free today. Paid tiers are currently being finalized and marked transparently.
+            Simple annual plans starting at ₹199 digital or doorstep waterproof packs for Bike (₹249), Car Front+Back (₹499), and Family Trio (₹999).
           </p>
         </div>
 

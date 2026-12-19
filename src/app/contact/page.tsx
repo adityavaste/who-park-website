@@ -14,17 +14,24 @@ import {
 import { siteConfig } from '@/lib/config';
 
 const COD_SUBJECT = 'Order Windshield QR Sticker (COD)';
+const BUSINESS_SUBJECT = 'Business Partnerships';
+
+function getInitialMessageForSubject(subject: string): string {
+  if (subject === COD_SUBJECT) {
+    return 'Hi Who Park team, I would like to order a windshield QR sticker with Cash on Delivery (COD).\n\nVehicle Number:\nDelivery Address & Pincode:';
+  }
+  if (subject === BUSINESS_SUBJECT) {
+    return 'Hi Who Park team, I am interested in the Business / Fleet / Society Plan.\n\nCompany / Society Name:\nApprox. Number of Vehicles:\nCity:';
+  }
+  return '';
+}
 
 function ContactFormFields({ initialSubject }: { initialSubject: string }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState(initialSubject);
-  const [message, setMessage] = useState(
-    initialSubject === COD_SUBJECT
-      ? 'Hi Who Park team, I would like to order a windshield QR sticker with Cash on Delivery (COD).\n\nVehicle Number:\nDelivery Address & Pincode:'
-      : ''
-  );
+  const [message, setMessage] = useState(getInitialMessageForSubject(initialSubject));
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
@@ -119,17 +126,29 @@ function ContactFormFields({ initialSubject }: { initialSubject: string }) {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-neutral-200/90 p-5 flex items-start gap-3.5">
+        <button
+          type="button"
+          onClick={() => {
+            setSubject(BUSINESS_SUBJECT);
+            setMessage(getInitialMessageForSubject(BUSINESS_SUBJECT));
+          }}
+          className="w-full text-left bg-white hover:bg-[#FAF9F5] rounded-2xl border border-neutral-200/90 p-5 flex items-start gap-3.5 transition"
+        >
           <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] border border-neutral-200 text-[#111111] flex items-center justify-center shrink-0">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="font-bold text-sm text-[#111111]">Apartments &amp; Offices</h2>
+            <span className="text-[10px] font-black uppercase tracking-wider bg-[#FFD600] text-[#111111] px-2 py-0.5 rounded-full">
+              Business Plan
+            </span>
+            <h2 className="font-bold text-sm text-[#111111] mt-1">
+              Business, Fleets &amp; Societies
+            </h2>
             <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
-              Bulk windshield QR tags for residential societies and office parking lots.
+              Tap here to inquire about bulk QR stickers for your business, fleet, or residential society.
             </p>
           </div>
-        </div>
+        </button>
 
         <div className="bg-[#111111] text-white rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
           <p className="font-bold text-[#FFD600] uppercase tracking-wider text-xs">
@@ -149,7 +168,11 @@ function ContactFormFields({ initialSubject }: { initialSubject: string }) {
       {/* Right Form */}
       <div className="lg:col-span-7 bg-white rounded-[28px] border border-neutral-200/90 p-6 sm:p-9">
         <h2 className="text-xl sm:text-2xl font-bold mb-1">
-          {subject === COD_SUBJECT ? 'Order Sticker (Cash on Delivery)' : 'Send Us a Message'}
+          {subject === COD_SUBJECT
+            ? 'Order Sticker (Cash on Delivery)'
+            : subject === BUSINESS_SUBJECT
+              ? 'Request Business / Fleet Plan'
+              : 'Send Us a Message'}
         </h2>
         <p className="text-xs sm:text-sm text-neutral-500 mb-6">
           Fill in the details below and our team will reply shortly.
@@ -202,11 +225,11 @@ function ContactFormFields({ initialSubject }: { initialSubject: string }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                Phone Number {subject === COD_SUBJECT ? '*' : '(Optional)'}
+                Phone Number {subject === COD_SUBJECT || subject === BUSINESS_SUBJECT ? '*' : '(Optional)'}
               </label>
               <input
                 type="tel"
-                required={subject === COD_SUBJECT}
+                required={subject === COD_SUBJECT || subject === BUSINESS_SUBJECT}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98765 43210"
@@ -254,8 +277,10 @@ function ContactFormFields({ initialSubject }: { initialSubject: string }) {
             {submitting
               ? 'Sending...'
               : subject === COD_SUBJECT
-              ? 'Place COD Sticker Order'
-              : 'Send Message'}
+                ? 'Place COD Sticker Order'
+                : subject === BUSINESS_SUBJECT
+                  ? 'Request Business Quote'
+                  : 'Send Message'}
           </button>
         </form>
       </div>

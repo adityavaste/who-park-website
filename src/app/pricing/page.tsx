@@ -5,12 +5,12 @@ import { Check, Plus, ArrowRight } from 'lucide-react';
 import { pricingPlans, siteConfig } from '@/lib/config';
 
 const comparisonRows = [
-  { feature: 'Google Account Sign-In', solo: 'Included', trio: 'Included', business: 'Included' },
-  { feature: 'Vehicles Covered', solo: '1 Vehicle', trio: 'Up to 3', business: 'Up to 10' },
-  { feature: 'Printable Windshield QR Card', solo: 'Included', trio: 'Included', business: 'Included' },
-  { feature: 'Weatherproof Physical Stickers', solo: '1 Free (₹249)', trio: '3 Free', business: 'Bulk Order' },
-  { feature: 'Anonymous Alerts & WebRTC Calls', solo: 'Unlimited', trio: 'Unlimited', business: 'Unlimited' },
-  { feature: 'Validity Period', solo: '1 Year', trio: '1 Year', business: '1 Year' },
+  { feature: 'Google Account Sign-In', bike: 'Included', car: 'Included', trio: 'Included', business: 'Included' },
+  { feature: 'Vehicles Covered', bike: '1 Bike', car: '1 Car', trio: '2 Cars + 1 Bike', business: '10 to 500+' },
+  { feature: 'Printable Windshield QR Card', bike: 'Included', car: 'Included', trio: 'Included', business: 'Included' },
+  { feature: 'Weatherproof Physical Stickers', bike: '1 Sticker', car: '2 (Front + Back)', trio: '5 Stickers', business: 'Bulk Batches' },
+  { feature: 'Anonymous Alerts & WebRTC Calls', bike: 'Unlimited', car: 'Unlimited', trio: 'Unlimited', business: 'Unlimited' },
+  { feature: 'Validity Period', bike: '1 Year', car: '1 Year', trio: '1 Year', business: 'Custom' },
 ];
 
 const pricingFaqs = [
@@ -49,7 +49,7 @@ export default function PricingPage() {
         </section>
 
         {/* Plan Cards */}
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {pricingPlans.map((plan) => (
             <div
               key={plan.id}
@@ -131,17 +131,19 @@ export default function PricingPage() {
             <thead>
               <tr className="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-500">
                 <th className="py-4 px-6 font-bold">Feature</th>
-                <th className="py-4 px-6 font-bold text-[#111111]">Solo (₹249)</th>
-                <th className="py-4 px-6 font-bold text-[#111111] bg-[#FFD600]/20">Trio (₹399)</th>
-                <th className="py-4 px-6 font-bold text-[#111111]">Business (₹999)</th>
+                <th className="py-4 px-6 font-bold text-[#111111]">Bike (₹249)</th>
+                <th className="py-4 px-6 font-bold text-[#111111] bg-[#FFD600]/20">Car (₹499)</th>
+                <th className="py-4 px-6 font-bold text-[#111111]">Trio (₹999)</th>
+                <th className="py-4 px-6 font-bold text-[#111111]">Business (Contact Us)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100 text-xs sm:text-sm">
               {comparisonRows.map((row) => (
                 <tr key={row.feature}>
                   <td className="py-3.5 px-6 font-semibold">{row.feature}</td>
-                  <td className="py-3.5 px-6 text-neutral-600">{row.solo}</td>
-                  <td className="py-3.5 px-6 font-semibold bg-[#FFD600]/10">{row.trio}</td>
+                  <td className="py-3.5 px-6 text-neutral-600">{row.bike}</td>
+                  <td className="py-3.5 px-6 font-semibold bg-[#FFD600]/10">{row.car}</td>
+                  <td className="py-3.5 px-6 text-neutral-700">{row.trio}</td>
                   <td className="py-3.5 px-6 text-neutral-600">{row.business}</td>
                 </tr>
               ))}
